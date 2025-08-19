@@ -142,4 +142,5 @@ __pycache__/
 *$py.class
 
 media/
-staticfiles/
+staticfiles/.env
+credentials.json
