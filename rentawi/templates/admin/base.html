@@ -1,0 +1,205 @@
+{% extends 'admin/base.html' %} {% load static %} {% block extrahead %}
+<div id="footer">
+  <div
+    id="notificationContainer"
+    style="position: fixed; top: 20px; right: 120px; z-index: 1000"
+  >
+    <div
+      id="successMessage"
+      style="display: none; border-radius: 10px"
+      class="alert alert-success"
+    ></div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Add this script at the end of your HTML body or in a separate script file -->
+<!-- Include Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/3.9.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/3.9.0/firebase-messaging.js"></script>
+
+<script>
+    // Import the functions you need from the SDKs you need
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+
+    // Your web app's Firebase configuration
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    function requestNotificationPermission() {
+      Notification.requestPermission().then(function (permission) {
+        if (permission === "granted") {
+          console.log("Notification permission granted");
+          // You can now use FCM to send notifications to this user
+        } else {
+          console.warn("Notification permission denied");
+        }
+      });
+    }
+    function showSuccessMessage(message, title) {
+      const successMessage = document.getElementById("successMessage");
+      const badgeSpans = document.getElementsByClassName("badge");
+      successMessage.innerHTML = `<strong>${title}</strong><br> ${message}`;
+      successMessage.style.display = "block";
+      successMessage.style.color = "white";
+      successMessage.style.backgroundColor = "green";
+      successMessage.style.padding = "10px"; // Add padding (adjust the value as needed)
+      successMessage.style.margin = "10px";
+      // Increase the value inside each <span> with the class "badge" by one
+      Array.from(badgeSpans).forEach((badgeSpan) => {
+        let currentValue = parseInt(badgeSpan.innerText, 10);
+        badgeSpan.innerText = currentValue + 1;
+      });
+      // Hide the success message after a certain duration (e.g., 5 seconds)
+      setTimeout(() => {
+        successMessage.style.display = "none";
+      }, 5000); // Adjust the duration as needed
+    }
+    //  $(document).ready(function () {
+    {% comment %} const firebaseConfig = {
+      apiKey: "AIzaSyCGfg_uqhqBlZCnJWmQBFsk0Ia-yrwH42o",
+      authDomain: "e-branch-27f48.firebaseapp.com",
+      projectId: "e-branch-27f48",
+      storageBucket: "e-branch-27f48.appspot.com",
+      messagingSenderId: "660610731117",
+      appId: "1:660610731117:web:63405d67f0721cc4cd0364",
+      measurementId: "G-QDZP9KYVJN",
+    }; {% endcomment %}
+
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBXG0wCiIY2m2vxsvoe8SpeuG8m4FD8z0c",
+      authDomain: "test-shab.firebaseapp.com",
+      projectId: "test-shab",
+      storageBucket: "test-shab.appspot.com",
+      messagingSenderId: "212285614761",
+      appId: "1:212285614761:web:c51f82507cbb840b95d7b8",
+      measurementId: "G-E1HR2YDQ3D"
+    };
+    firebase.initializeApp(firebaseConfig);
+    requestNotificationPermission();
+    const messaging = firebase.messaging();
+
+    messaging
+      .getToken({
+        vapidKey:
+          "BKijM7ESOD2zYERKL4PfYob6x9UZkGDchtIGsFYrHiaDzIVjrf9wd6zujBwYFDuTSYi3mLiNQs7n8YJeL_9YWF4"
+        //  "BOf3u2HMBq98nCOo7X5fP0Ieq37-PBFHkJ-XNU1eKZ2yYbm9XvtVBBkCbetiftvuyVaAMG21q_C672pRu5WtNSQ",
+      })
+      .then((currentToken) => {
+        if (currentToken) {
+          // Send the token to your server and update the UI if necessary
+          // ...
+          console.log("/////" + currentToken + "////");
+        } else {
+          // Show permission request UI
+          console.log(
+            "No registration token available. Request permission to generate one. " +
+              currentToken
+          );
+          // ...
+        }
+      })
+      .catch((err) => {
+        console.log("An error occurred while retrieving token. ", err);
+        // ...
+      });
+
+    // Request permission to receive notifications
+    messaging.onMessage((payload) => {
+      console.log("Message received. ", payload);
+
+      const notificationTitle = payload.notification.title;
+      const notificationOptions = {
+        body: payload.notification["body"],
+        //icon: payload.notification.icon, // Optional: Add the path to an icon
+      };
+
+      // Check if the Notification API is available
+      if ("Notification" in window) {
+        // Request permission to display notifications
+        Notification.requestPermission().then((permission) => {
+          if (permission === "granted") {
+            // Display the notification
+
+            new Notification(notificationTitle, notificationOptions);
+            showSuccessMessage(payload.notification["body"], notificationTitle);
+          }
+        });
+      }
+    });
+  // ... (your existing code)
+
+  {% comment %} messaging.onBackgroundMessage((payload) => {
+    console.log("Background Message received. ", payload);
+
+    // You can customize the handling of the background message here
+    const notificationTitle = payload.notification.title;
+    const notificationOptions = {
+      body: payload.notification.body,
+      // icon: payload.notification.icon, // Optional: Add the path to an icon
+    };
+
+    // Check if the Notification API is available
+    if ("Notification" in window) {
+      // Request permission to display notifications
+      Notification.requestPermission().then((permission) => {
+        if (permission === "granted") {
+          // Display the notification
+          new Notification(notificationTitle, notificationOptions);
+          showSuccessMessage(payload.notification.body, notificationTitle);
+        }
+      });
+    }
+  }); {% endcomment %}
+
+  // ... (the rest of your code)
+
+    messaging.onTokenRefresh(() => {
+      messaging
+        .getToken()
+        .then((refreshedToken) => {
+          console.log("Refreshed FCM Token:", refreshedToken);
+        })
+        .catch((error) => {
+          console.error("Error getting refreshed FCM token:", error);
+        });
+    });
+    //  });
+
+    // Initialize Firebase
+</script>
+<script>
+  function requestNotificationPermission() {
+    Notification.requestPermission().then(function (permission) {
+      if (permission === "granted") {
+        console.log("Notification permission granted");
+        // You can now use FCM to send notifications to this user
+      } else {
+        console.warn("Notification permission denied");
+      }
+    });
+  }
+
+  $(document).ready(function () {
+    if ("serviceWorker" in navigator) {
+      console.log("nserviceWorker !");
+
+      navigator.serviceWorker
+        .register("/firebase-messaging-sw.js")
+        .then(function (registration) {
+          console.log(
+            "Service Worker registered with scope:",
+            registration.scope
+          );
+        })
+        .catch(function (error) {
+          console.error("Service Worker registration failed:", error);
+        });
+    }
+    console.log("noti !");
+
+    // requestNotificationPermission();
+    // Attach a submit handler to the form
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,3 @@
+payement cycle for rentawi 
+1- Wallet created when user create account
+2-first create payement Intent using this api CreatePaymentView

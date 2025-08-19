@@ -1,0 +1,10 @@
+https://www.valentinog.com/blog/django-service-worker/ 
+
+
+location /firebase-messaging-sw.js {
+    root /home/rentawi/Rent-BE;
+}
+
+    location /firebase-messaging-sw.js {
+        root /home/rentawi/Rent-BE;
+    }

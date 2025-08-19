@@ -1,0 +1,17 @@
+sudo systemctl status redis-server
+If it's not running, start it using:
+
+sudo systemctl start redis-server
+Enable Redis to Start on Boot:
+To ensure that Redis starts automatically when your system boots, enable the Redis service:
+
+sudo systemctl enable redis-server
+Access the Redis CLI:
+You can access the Redis command-line interface (CLI) to interact with the server:
+
+redis-cli
+This opens the Redis CLI. You can use commands like ping to check if the server is responding:
+exit for exit redis-cli
+
+ping
+If the server is running, it will respond with "PONG."

@@ -1,0 +1,16 @@
+source venv/bin/activate
+sudo systemctl restart gunicorn
+cd Rent-BE
+sudo service nginx restart
+
+python manage.py makemigrations
+python manage.py migrate
+python manage.py makemigrations --merge
+
+you can simply remove them from your working directory.
+You can do this manually or by using git clean -f (be careful with this command as it will remove untracked files permanently).
+rm 0106_alter_product_ref_number.py
+rm 0105_auto_20240220_1134
+rm 0106_alter_product_ref_number.py
+python -m django --version
+python manage.py collectstatic

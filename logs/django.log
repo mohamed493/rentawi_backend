@@ -1,0 +1,114 @@
+Watching for file changes with StatReloader
+Not Found: /
+/Users/macbook/development/rent-application-backend/rent/settings.py changed, reloading.
+Watching for file changes with StatReloader
+/Users/macbook/development/rent-application-backend/rent/settings.py changed, reloading.
+Watching for file changes with StatReloader
+Unauthorized: /api/product/available-products/
+Not Found: /api/
+Not Found: /favicon.ico
+Unauthorized: /api/product/available-products/
+Bad Request: /api/user/user-create/
+Bad Request: /api/user/user-create/
+Bad Request: /api/user/user-create/
+Bad Request: /api/user/user-create/
+Bad Request: /api/user/user-create/
+Bad Request: /api/user/user-create/
+message='Request to Stripe api' method=post path=https://api.stripe.com/v1/customers
+message='Stripe API response' path=https://api.stripe.com/v1/customers response_code=200
+Internal Server Error: /api/user/user-create/
+Traceback (most recent call last):
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+psycopg2.errors.CheckViolation: new row for relation "rentawi_user" violates check constraint "rentawi_user_gender_valid"
+DETAIL:  Failing row contains (7, pbkdf2_sha256$260000$1Zg0STXSLX4cEZDrZzsLcV$7e3S6YtE359U74RCNP5r..., null, f, s@tree.com, mohammwd, t, f, +201113818774, , , cus_PgBJlzXQ2gCIp8, f, t, 2024-03-05).
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/core/handlers/exception.py", line 47, in inner
+    response = get_response(request)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/core/handlers/base.py", line 181, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/sentry_sdk/integrations/django/views.py", line 84, in sentry_wrapped_callback
+    return callback(request, *args, **kwargs)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/views/decorators/csrf.py", line 54, in wrapped_view
+    return view_func(*args, **kwargs)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/views/generic/base.py", line 70, in view
+    return self.dispatch(request, *args, **kwargs)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/rest_framework/views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/rest_framework/views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/rest_framework/views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/rest_framework/views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/Users/macbook/development/rent-application-backend/rentawi/views/user.py", line 40, in post
+    user = serializer.save()
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/rest_framework/serializers.py", line 205, in save
+    self.instance = self.create(validated_data)
+  File "/Users/macbook/development/rent-application-backend/rentawi/serializers/user.py", line 51, in create
+    return get_user_model().objects.create_user(**validated_data)
+  File "/Users/macbook/development/rent-application-backend/rentawi/models/user.py", line 27, in create_user
+    user.save(using=self._db)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/contrib/auth/base_user.py", line 67, in save
+    super().save(*args, **kwargs)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/db/models/base.py", line 726, in save
+    self.save_base(using=using, force_insert=force_insert,
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/db/models/base.py", line 763, in save_base
+    updated = self._save_table(
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/db/models/base.py", line 868, in _save_table
+    results = self._do_insert(cls._base_manager, using, fields, returning_fields, raw)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/db/models/base.py", line 906, in _do_insert
+    return manager._insert(
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/db/models/manager.py", line 85, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 1270, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/db/models/sql/compiler.py", line 1410, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 98, in execute
+    return super().execute(sql, params)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/sentry_sdk/integrations/django/__init__.py", line 616, in execute
+    return real_execute(self, sql, params)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 66, in execute
+    return self._execute_with_wrappers(sql, params, many=False, executor=self._execute)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 75, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 79, in _execute
+    with self.db.wrap_database_errors:
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/db/utils.py", line 90, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/Users/macbook/development/rent-application-backend/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+django.db.utils.IntegrityError: new row for relation "rentawi_user" violates check constraint "rentawi_user_gender_valid"
+DETAIL:  Failing row contains (7, pbkdf2_sha256$260000$1Zg0STXSLX4cEZDrZzsLcV$7e3S6YtE359U74RCNP5r..., null, f, s@tree.com, mohammwd, t, f, +201113818774, , , cus_PgBJlzXQ2gCIp8, f, t, 2024-03-05).
+
+message='Request to Stripe api' method=post path=https://api.stripe.com/v1/customers
+message='Stripe API response' path=https://api.stripe.com/v1/customers response_code=200
+Unauthorized: /api/user/login/
+Watching for file changes with StatReloader
+Not Found: /
+Not Found: /favicon.ico
+Watching for file changes with StatReloader
+Not Found: /
+Not Found: /
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+/Users/macbook/development/rent-application-backend/rent/settings.py changed, reloading.
+Watching for file changes with StatReloader
+Invalid HTTP_HOST header: '0.0.0.0:8000'. You may need to add '0.0.0.0' to ALLOWED_HOSTS.
+Bad Request: /
+Invalid HTTP_HOST header: '0.0.0.0:8000'. You may need to add '0.0.0.0' to ALLOWED_HOSTS.
+Bad Request: /firebase-messaging-sw.js
+/Users/macbook/development/rent-application-backend/rent/settings.py changed, reloading.
+Watching for file changes with StatReloader
+Not Found: /
+Not Found: /
+Not Found: /
+Watching for file changes with StatReloader
+Not Found: /

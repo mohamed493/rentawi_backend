@@ -1,0 +1,2 @@
+there are multiple type of notifcation , for example chat that only sed from mobile to send notification to
+other user
